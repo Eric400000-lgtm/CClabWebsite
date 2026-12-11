@@ -1,0 +1,351 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+header,
+main,
+footer {
+  width: 92%;
+  max-width: 76rem;
+  margin: 0 auto; /* 水平居中 */
+}
+
+header {
+  padding: 3rem 0 2rem;
+}
+
+main {
+  padding-bottom: 4rem;
+}
+
+footer {
+  padding-bottom: 2rem;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 3.5rem;
+  line-height: 1.05;
+}
+
+a {
+  color: #fff;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* 首页 */
+.portfolio-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem 4%;
+}
+
+.intro {
+  flex: 1 1 10rem;
+}
+
+.intro h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: normal;
+}
+
+.intro p,
+.project-copy p {
+  margin: 0 0 1rem;
+}
+
+.intro-links {
+  font-size: 0.875rem;
+}
+
+.projects {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 4 1 35rem;
+  min-width: 0;
+}
+
+.project-list {
+  width: 55%;
+}
+
+.preview-panel,
+.work-preview {
+  width: 45%;
+  margin-top: 1rem;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+}
+
+.project h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: normal;
+  line-height: 1.25;
+}
+
+/* 作品标题的位置 */
+.project-1 { padding-left: 9%; }
+.project-2 { padding-left: 4%; }
+.project-3 { padding-left: 1%; }
+.project-5 { padding-left: 3%; }
+.project-6 { padding-left: 6%; }
+.project-7 { padding-left: 10%; }
+
+.line {
+  flex: 1;
+  margin: 0 3%;
+  border-top: 1px solid #000;
+}
+
+.project:hover .line,
+.project:focus-visible .line {
+  border-color: #fff;
+}
+
+.project:hover,
+.project:focus-visible {
+  text-decoration: none;
+}
+
+.project:hover h2,
+.project:focus-visible h2 {
+  text-decoration: underline;
+}
+
+.work-preview {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #000;
+}
+
+@media (hover: hover) {
+  .project:hover .work-preview,
+  .project:focus-visible .work-preview {
+    display: block;
+  }
+}
+
+.picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 87%; /* 留出椭圆的高度 */
+  overflow: hidden;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  background-color: #000;
+}
+
+.film {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  overflow: hidden;
+}
+
+.picture img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 图片中心对准椭圆中心 */
+  width: 100%;
+  height: auto;
+}
+
+.picture img.wide {
+  width: auto;
+  height: 100%;
+}
+
+.description {
+  display: block;
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+}
+
+/* 触屏直接显示每件作品的小图 */
+@media (hover: none) {
+  .preview-panel,
+  .project .line {
+    display: none;
+  }
+
+  .project-list {
+    width: 100%;
+  }
+
+  .project {
+    display: block;
+    padding: 0.75rem 0;
+  }
+
+  .work-preview {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .work-preview .picture {
+    flex: 0 0 4rem;
+    height: 3.5rem;
+    padding: 0;
+  }
+
+  .description {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .film {
+    animation: slideshow 7s ease-in-out infinite;
+  }
+}
+
+@keyframes slideshow {
+  0%, 13%  { left: 0; }
+  14%, 27% { left: -100%; }
+  28%, 41% { left: -200%; }
+  42%, 55% { left: -300%; }
+  56%, 69% { left: -400%; }
+  70%, 83% { left: -500%; }
+  84%, 99% { left: -600%; }
+  100%     { left: 0; }
+}
+
+/* 作品详情页 */
+.project-page header {
+  padding: 2rem 0 1.5rem;
+}
+
+.project-page nav {
+  margin-bottom: 1.5rem;
+}
+
+.project-copy {
+  max-width: 30rem;
+}
+
+.sketch-page header,
+.sketch-page main {
+  max-width: 64rem;
+}
+
+.sketch-page nav {
+  margin: 0;
+}
+
+.sketch-page main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem 4%;
+}
+
+.sketch-page .project-copy {
+  flex: 2 1 13rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sketch-page h1 {
+  margin: 0 0 1.25rem;
+  font-size: 2.5rem;
+}
+
+.sketch-page h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+#sketch-holder {
+  flex: 3 1 22rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#sketch-holder canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Unity 游戏页 */
+.games-page header,
+.games-page main {
+  max-width: 60rem;
+}
+
+.games-page h1 {
+  margin-bottom: 1.25rem;
+}
+
+.unity-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  padding-bottom: 38px;
+}
+
+.unity-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
